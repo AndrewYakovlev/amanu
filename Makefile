@@ -172,6 +172,14 @@ app: build $(ICON)
 	@[ -x $(HOME)/.local/bin/unlock-signing-keychain ] \
 		&& $(HOME)/.local/bin/unlock-signing-keychain >/dev/null 2>&1 || true
 	@echo "signing app as: $(SIGN_ID)"
+	@# Ad-hoc code has no team, and the hardened runtime's library validation
+	@# refuses to map a framework from another team, so an ad-hoc app dies in
+	@# dyld on whisper.framework. Only a local build signs ad-hoc; Developer ID
+	@# releases keep library validation.
+	@cp Packaging/Amanu.entitlements .build/Amanu-signing.entitlements
+	@if [ "$(SIGN_ID)" = "-" ]; then /usr/libexec/PlistBuddy -c \
+		"Add :com.apple.security.cs.disable-library-validation bool true" \
+		.build/Amanu-signing.entitlements; fi
 	@# Innermost first. codesign seals what it finds, so anything signed after
 	@# the app that contains it invalidates the app's own seal — and the failure
 	@# shows up as a Gatekeeper rejection on someone else's Mac, not here.
@@ -189,12 +197,12 @@ app: build $(ICON)
 	@codesign --force --sign "$(SIGN_ID)" \
 		--identifier me.samat.amanu \
 		--options runtime \
-		--entitlements Packaging/Amanu.entitlements \
+		--entitlements .build/Amanu-signing.entitlements \
 		--timestamp $(APP) 2>/dev/null \
 	|| codesign --force --sign "$(SIGN_ID)" \
 		--identifier me.samat.amanu \
 		--options runtime \
-		--entitlements Packaging/Amanu.entitlements \
+		--entitlements .build/Amanu-signing.entitlements \
 		--timestamp=none $(APP)
 	@codesign --verify --strict --verbose=2 $(APP)
 	@# A missing slice is invisible until someone on the wrong Mac opens the
