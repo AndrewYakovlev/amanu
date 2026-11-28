@@ -39,8 +39,8 @@ let package = Package(
         // Metal and CPU without embedding Python, PyTorch or ONNX Runtime.
         .binaryTarget(
             name: "TranscribeCppFramework",
-            url: "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.2.0/TranscribeCpp.xcframework.zip",
-            checksum: "5fffd4557d561ab6e45edd2445978682a513c1cd030c5a330c8519c5b27b64d9"
+            url: "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.5.1/TranscribeCpp.xcframework.zip",
+            checksum: "3c355fd8ef84441be78293e1722ef1b8378ad8041437943ac3dbe6abf28682c3"
         ),
         .testTarget(
             name: "amanuTests",

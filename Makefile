@@ -136,20 +136,22 @@ app: build $(ICON)
 		$(APP)/Contents/Resources/Licenses/transcribe.cpp-ggml-LICENSE
 	@cp Resources/Licenses/transcribe.cpp-miniz-LICENSE \
 		$(APP)/Contents/Resources/Licenses/transcribe.cpp-miniz-LICENSE
+	@cp Resources/Licenses/transcribe.cpp-silero_vad-LICENSE \
+		$(APP)/Contents/Resources/Licenses/transcribe.cpp-silero_vad-LICENSE
 	@test -s $(APP)/Contents/Resources/LICENSE \
 		&& test -s $(APP)/Contents/Resources/Amanu.icns \
 		&& test -s $(APP)/Contents/Resources/Assets.car \
 		&& test -s $(APP)/Contents/Resources/THIRD-PARTY-NOTICES.md \
 		&& test -s $(APP)/Contents/Resources/Models/localvqe-v1.4-aec-200K-f32.gguf \
 		&& test -s $(APP)/Contents/Resources/LocalVQE-verification.json \
-		&& test "$$(find $(APP)/Contents/Resources/Licenses -type f | wc -l | tr -d ' ')" = 12
+		&& test "$$(find $(APP)/Contents/Resources/Licenses -type f | wc -l | tr -d ' ')" = 13
 	@test -n "$(SPARKLE_FW)" || (echo "Sparkle.framework not found — run swift build first"; exit 1)
 	@test -n "$(WHISPER_FW)" || (echo "whisper.framework not found — run swift build first"; exit 1)
 	@test -n "$(TRANSCRIBE_FW)" || (echo "CTranscribe.framework not found — run swift build first"; exit 1)
 	@cp -R "$(SPARKLE_FW)" $(APP)/Contents/Frameworks/
 	@cp -R "$(WHISPER_FW)" $(APP)/Contents/Frameworks/
 	@cp -R "$(TRANSCRIBE_FW)" $(APP)/Contents/Frameworks/
-	@# transcribe.cpp 0.2.0 ships the macOS framework with duplicated top-level
+	@# transcribe.cpp 0.2.0 shipped the macOS framework with duplicated top-level
 	@# files and a duplicated Versions/Current directory. codesign correctly
 	@# rejects that as an ambiguous bundle, so restore the canonical framework
 	@# symlink layout in the copy we distribute.
