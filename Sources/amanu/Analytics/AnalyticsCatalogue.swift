@@ -146,7 +146,11 @@ enum AnalyticsCatalogue {
             return provenance == WhisperModelStore.defaultManifest.id
                 ? "whisper-large-v3-turbo" : "custom"
         case "gigaam":
-            return provenance == GigaAMModelStore.defaultManifest.id ? "gigaam-v3" : "custom"
+            switch provenance {
+            case GigaAMModelStore.v3Manifest.id: return "gigaam-v3"
+            case GigaAMModelStore.v4Manifest.id: return "gigaam-v4"
+            default: return "custom"
+            }
         default:
             return "unknown"
         }

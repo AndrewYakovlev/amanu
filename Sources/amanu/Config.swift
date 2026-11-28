@@ -114,6 +114,11 @@ enum Config {
         string(.transcriptionModel, in: load())
     }
 
+    /// GigaAM model version: "v3" (default) or the experimental "v4".
+    static func gigaAMModel() -> String {
+        string(.transcriptionGigaAMModel, in: load())
+    }
+
     /// Two-letter code for the language meetings are *mostly* in, e.g. "ru".
     ///
     /// Not a pin. Both engines identify the language themselves; what this

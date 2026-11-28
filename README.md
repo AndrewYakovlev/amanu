@@ -441,6 +441,10 @@ only values that differ from the defaults. A compact example:
   locally through Handy's `transcribe.cpp` Metal/CPU runtime. It is Russian-only;
   Amanu splits long recordings into 20-second pieces to stay inside its trained
   utterance window.
+  `gigaam_model` is `v3` by default or the experimental `v4`, which also
+  understands English and downloads about 245 MB. No released `transcribe.cpp`
+  loads v4 yet, so it needs an app built with the proposed port's framework
+  (`make app TRANSCRIBE_FW=…/CTranscribe.framework`).
   Provider overrides are `transcription.openai.model`,
   `transcription.openai.api_key_path`,
   `transcription.assemblyai.api_key`,

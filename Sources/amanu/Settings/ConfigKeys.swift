@@ -26,6 +26,7 @@ extension Config {
         case transcriptionOpenAIModel = "transcription.openai.model"
         case transcriptionOpenAIKeyPath = "transcription.openai.api_key_path"
         case transcriptionModel = "transcription.model"
+        case transcriptionGigaAMModel = "transcription.gigaam_model"
         case transcriptionLanguage = "transcription.language"
         case assemblyAIKey = "transcription.assemblyai.api_key"
         case assemblyAIKeyPath = "transcription.assemblyai.api_key_path"

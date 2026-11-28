@@ -1241,7 +1241,7 @@ final class SetupForm: NSObject, NSTextFieldDelegate {
 
     private func downloadGigaAMIfNeeded() {
         guard gigaAMModelStore.bytesOnDisk == 0, gigaAMDownloadTask == nil else { return }
-        let asset = "gigaam-v3-e2e-ctc-q8_0"
+        let asset = gigaAMModelStore.manifest.id
         Analytics.track(.modelDownloadStarted, [.asset: .text(asset)])
         parakeetBar.minValue = 0
         parakeetBar.maxValue = 1

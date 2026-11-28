@@ -185,6 +185,11 @@ enum SettingsSchema {
                       "v3 covers 25 European languages; v2 is English-only.",
                       "v3 знает 25 европейских языков, v2 — только английский."),
                   .choice(["v3", "v2"]), default: "v3"),
+            Entry(["transcription", "gigaam_model"], localised("GigaAM model", "Модель GigaAM"),
+                  localised(
+                      "v3 is Russian; v4 adds English, and needs an app built with its experimental runtime.",
+                      "v3 — русский; v4 добавляет английский, но нужна сборка с его экспериментальным движком."),
+                  .choice(["v3", "v4"]), default: "v3"),
         ]
     }
 
